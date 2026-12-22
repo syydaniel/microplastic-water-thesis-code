@@ -54,7 +54,7 @@ Sheets of `chapter_4_summary.xlsx`:
 
 | Sheet | Rows | What it is |
 |---|---|---|
-| `per_basin` | 10,226 | The comparison with MARINA-Multi per sub-basin. `R_new`, `R_MARINA` (1 − `FEriv_MIP_dst_o_10_s1`) and `delta_R` (`R_new` − `R_MARINA`) are the main columns. `L_new` equals `R_new`, `L_MARINA` is the MARINA-Multi factor L_MIP, and `delta_L` is their difference. `R_MARINA_rivermouth` is kept for reference only. `is_masked` marks sub-basins missing on either side. |
+| `per_basin` | 10,226 | The comparison with MARINA-Multi per sub-basin. `R_new`, `R_MARINA` (1 − `FEriv_MIP_dst_o_10_s1`) and `delta_R` (`R_new` − `R_MARINA`) are the main columns. `L_new` equals `R_new`, `L_MARINA` is the MARINA-Multi factor L_MIP (0.75 in 8,321 sub-basins, 0.90 in the other 1,905), and `delta_L` is their difference. `R_MARINA_rivermouth` is kept for reference only. `is_masked` marks sub-basins missing on either side. |
 | `by_size` | 5 | `delta_R`, `delta_L`, `R_new` and `R_MARINA` averaged by size class, in number of 0.5° grid cells. |
 | `global` | 2 | Mean, mean absolute value, RMSE and standard deviation of `delta_R` and `delta_L`. |
 | `descriptive_stats` | 3 | Descriptive statistics of R_new, R_MARINA and ΔR. |
