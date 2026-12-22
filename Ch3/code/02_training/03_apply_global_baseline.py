@@ -11,7 +11,7 @@ from matplotlib.colors import LinearSegmentedColormap, SymLogNorm
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 
 # --- Configuration ---
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 RAW_DATA_DIR = os.path.join(PROJECT_DIR, "Raw data")
 MODEL_DIR = os.path.join(PROJECT_DIR, "02_Training", "02_Model_Results")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "02_Training", "03_Global_Results_Refined")

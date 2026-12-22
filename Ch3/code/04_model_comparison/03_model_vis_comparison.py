@@ -8,7 +8,7 @@ import numpy as np
 import os
 
 # --- Configuration ---
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 TRAINING_DIR = os.path.join(PROJECT_DIR, "02_Training")
 RAW_DATA_DIR = os.path.join(PROJECT_DIR, "Raw data")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "04_Model_Comparison")

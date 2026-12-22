@@ -4,7 +4,7 @@ import numpy as np
 import os
 
 def main():
-    base_dir = r"/Volumes/TU200Pro/Chapter test/Re_Analysis_V6_Develop"
+    base_dir = r"<PROJECT_DIR>/Re_Analysis_V6_Develop"
     output_dir = os.path.join(base_dir, "06_Imputed_Retention")
     
     if not os.path.exists(output_dir):

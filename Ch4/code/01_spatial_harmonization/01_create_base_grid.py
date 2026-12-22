@@ -6,7 +6,7 @@ from shapely.geometry import box
 import os
 
 def main():
-    base_dir = r"/Volumes/TU200Pro/Chapter test/Re_Analysis_V6_Develop"
+    base_dir = r"<PROJECT_DIR>/Re_Analysis_V6_Develop"
     output_dir = os.path.join(base_dir, "01_Base_Grid")
     
     # Create Output Directory

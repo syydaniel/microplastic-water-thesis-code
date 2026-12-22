@@ -1,68 +1,54 @@
-# Microplastic water-systems meta-analysis — thesis code companion
+# Microplastics in the world's rivers
 
-Code and figure-reproduction data accompanying the MSc thesis
+<!-- series:head 由 syydaniel/skills 生成，请到那边改 -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/microplastic-water-thesis-code-dark.svg"><img src="https://raw.githubusercontent.com/syydaniel/syydaniel/main/assets/banner/microplastic-water-thesis-code-light.svg" width="100%" alt="河流里的微塑料：我硕士论文的代码和作图数据"></picture>
+<!-- /series:head -->
+
+This is the code and data for my MSc thesis at Wageningen. It estimates how much of the microplastic that enters the world's rivers stays there and never reaches the sea.
 
 > Shen, Y. (2026). *Developing a hybrid framework for estimating microplastic retention rates in global river systems* [MSc thesis, Wageningen University & Research].
 
-This repository is reorganised so that each thesis chapter has its own top-level folder. Each chapter folder contains up to four sub-folders:
+![River sub-basins of the world used in chapter 4](.github/preview.jpg)
 
-| Sub-folder | What it holds |
-|---|---|
-| `code/` | Python or R scripts to reproduce the chapter's pipeline |
-| `data/` | Per-chapter data inputs and outputs (figure-reproduction data) |
-| `figures/` | Figure-builder scripts for the chapter's main-text figures |
-| `references/` | Appendix-only reference lists relocated from the thesis appendix |
+## How it works
 
-## Repository layout
+**Chapter 2** collects measurements from published papers. I screened the search results in three rounds: keyword rules, then ASReview, which learns from the papers you accept and shows you the likely ones first, then a language model that reads the full text. That left 329 papers. After checking the extracted numbers again, I kept 3,148 records from 251 studies.
 
-```
-microplastic-water-thesis-code/
-├── README.md                                        # this file
-├── LICENSE
-├── requirements.txt
-├── .gitignore
-├── Ch1/                                             # (no code; references only)
-│   └── references/                                  # (placeholder)
-├── Ch2/                                             # Chapter 2 — global microplastic-abundance database
-│   ├── code/
-│   │   ├── 01_rule_based/                           # (was ch2_01_rule_based_screening/)
-│   │   ├── 02_asreview/                             # (was ch2_02_asreview_active_learning/)
-│   │   ├── 03_llm_full_text/                        # (was ch2_03_llm_full_text_screening/)
-│   │   └── 04_llm_extraction/                       # (was ch2_04_llm_data_extraction/)
-│   ├── data/                                        # clean_dataset.csv, primary studies APA list
-│   ├── figures/                                     # (build_ch2_figures.R if present)
-│   └── references/                                  # appendix-only ref lists for Ch2
-├── Ch3/                                             # Chapter 3 — LightGBM + SHAP pipeline
-│   ├── code/                                        # (was ch3_machine_learning/)
-│   ├── data/                                        # training observations + Level 12 prediction table
-│   ├── figures/                                     # build_ch3_figures.py
-│   └── references/
-│       ├── appendix_a4_1_2_hydroatlas_sources.md    # 17 HydroATLAS source dataset refs
-│       └── appendix_a4_1_2_hydroatlas_sources.bib
-├── Ch4/                                             # Chapter 4 — spatially explicit retention pipeline
-│   ├── code/                                        # (was ch4_retention/)
-│   ├── data/                                        # per-MARINA-sub-basin master table
-│   ├── figures/                                     # build_ch4_figures.py
-│   └── references/
-└── Ch5/                                             # (synthesis chapter; references only)
-    └── references/                                  # (placeholder)
+**Chapter 3** fills in the rivers nobody has sampled. A machine learning model (LightGBM) is trained on the database plus 38 variables about each river basin, such as land use and population, taken from HydroATLAS. It then predicts how much microplastic there is in each of the 1,034,083 small sub-basins on the planet. SHAP shows which variables matter most.
+
+**Chapter 4** works out retention. MARINA-Multi (Micella et al., 2024) is an existing model of what rivers carry to the sea, with 10,226 larger sub-basins. I add up my predictions to match those, calculate how much each one holds back, and compare it with what MARINA-Multi assumes.
+
+Chapters 1 and 5 are text only.
+
+## Finding things
+
+| Folder | What's inside |
+| --- | --- |
+| `Ch2/code/` | the screening and extraction steps, numbered in order |
+| `Ch2/data/` | extracted records, the 251 studies, a validation workbook |
+| `Ch3/code/`, `Ch3/data/` | training scripts, training observations, global predictions |
+| `Ch4/code/`, `Ch4/data/` | the retention calculation and its results per sub-basin |
+| `Ch*/figures/` | scripts for the figures in the thesis |
+| `Ch*/references/` | reference lists that were too long for the appendix |
+
+For what each data file and column means, see [`Ch2/data/_legacy_data_README.md`](Ch2/data/_legacy_data_README.md). The name is old but the content still applies.
+
+## Before you run anything
+
+```bash
+pip install -r requirements.txt
 ```
 
-## What each chapter folder covers
+Most scripts in `Ch3/code` and `Ch4/code` have a line with `<PROJECT_DIR>` near the top. Change it to your own folder first.
 
-- **Chapter 2 — global microplastic-abundance database**: a three-stage literature-screening pipeline (rule-based regex → ASReview active learning → Gemini-3-pro-preview LLM full-text screening) followed by an LLM data-extraction stage that produces 4,736 site-level records from the 329 retained papers, and a record-level QC filter that yields the final 3,148-record / 251-study database.
-- **Chapter 3 — LightGBM-with-SHAP machine-learning pipeline**: takes the Chapter 2 database (3,081 records after zero-removal) and 38 HydroATLAS-v10 predictors at HydroBASINS Level 12, trains a baseline LightGBM model with Optuna (50 trials) and 10-fold cross-validation, applies the trained model to every Level 12 sub-basin worldwide (n = 1,034,083), interprets the model with SHAP and structural knee-point detection, and quantifies prediction uncertainty with a six-configuration robustness check.
-- **Chapter 4 — spatially explicit retention pipeline**: brings the Chapter 3 annual loads onto the 10,226 MARINA sub-basins of MARINA-Multi (Micella et al., 2024), computes the new sub-basin retention rate of this study (R_new) from a within-sub-basin mass balance, and compares it sub-basin-by-sub-basin with the MARINA-Multi baseline retention rate (R_MARINA).
+One thing works right after cloning. This draws the Chapter 4 retention plots from the data in the repository and saves them in `Ch4/figures/out/`:
 
-## References folder convention
+```bash
+python3 Ch4/figures/build_ch4_figures.py
+```
 
-Each chapter's `references/` folder holds the appendix-only reference lists that were moved out of the thesis docx to keep the appendix lean. Each list comes in two formats:
+The other two figure scripts need files I couldn't include. They tell you which ones are missing. That includes the raw HydroATLAS and MARINA-Multi data, which you can get from their authors.
 
-- `*.md` — human-readable markdown
-- `*.bib` — BibTeX for citation managers
+If you use the data, please cite the thesis. The code is [MIT](LICENSE). For questions, open an issue.
 
-The main thesis bibliography stays inside the thesis docx; only appendix-only lists (typically per-database source citations) live here.
-
-## Reproducing the figures
-
-Each chapter's `figures/` folder contains a single `build_chN_figures.py` (or `.R` for Chapter 2) that regenerates every main-text figure for that chapter. All scripts use Times New Roman to match the thesis typography.
+<sub>中文：我在瓦赫宁根大学的硕士论文，估算全球河流能留住多少微塑料。这里是论文用到的代码和数据。</sub>

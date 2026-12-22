@@ -1,6 +1,6 @@
 # Stage 1 — Rule-based exclusion screening
 
-The rule-based script `primary_screen.py` (372 lines, pure-Python with `pandas`) loads the de-duplicated bibliographic record set, normalises the text (HTML stripped, units harmonised, lowercased), and applies five sequential filters to title and abstract. Records that pass all five filters survive to the ASReview ranking stage (`../02_asreview_active_learning/`).
+The rule-based script `primary_screen.py` (372 lines, pure-Python with `pandas`) loads the de-duplicated bibliographic record set, normalises the text (HTML stripped, units harmonised, lowercased), and applies five sequential filters to title and abstract. Records that pass all five filters survive to the ASReview ranking stage (`../02_asreview/`).
 
 ## The five filters
 

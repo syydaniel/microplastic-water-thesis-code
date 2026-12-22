@@ -4,7 +4,7 @@ import numpy as np
 import os
 
 # --- Configuration ---
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 COMP_DIR = os.path.join(PROJECT_DIR, "04_Model_Comparison")
 INPUT_FILE = os.path.join(COMP_DIR, "Model_Comparison_CV.csv")
 OUTPUT_FILE = os.path.join(COMP_DIR, "CoV_Distribution_Stats.csv")

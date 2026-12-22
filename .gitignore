@@ -30,5 +30,8 @@ GEMINI_API_KEY*
 **/raw_data/*.xlsx
 *.parquet
 
+# Figures written by the scripts in Ch*/figures/
+**/figures/out/
+
 # PDFs (full-text papers are not redistributed for copyright reasons)
 *.pdf

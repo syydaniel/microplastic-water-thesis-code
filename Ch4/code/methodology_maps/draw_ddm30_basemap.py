@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import os
 
 def create_ddm30_basemap():
-    base_dir = r"/Volumes/TU200Pro/Chapter test"
+    base_dir = r"<PROJECT_DIR>"
     csv_path = os.path.join(base_dir, "Archived_Old_Files", "basins", "ddm30_MARINAMulti_September2024.csv")
     out_folder = base_dir
     os.makedirs(out_folder, exist_ok=True)

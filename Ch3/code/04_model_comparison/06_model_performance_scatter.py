@@ -6,7 +6,7 @@ import os
 from sklearn.metrics import r2_score, mean_squared_error
 
 # --- Configuration ---
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 TRAINING_DIR = os.path.join(PROJECT_DIR, "02_Training")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "04_Model_Comparison")
 

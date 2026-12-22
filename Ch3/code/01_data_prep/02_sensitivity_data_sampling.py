@@ -3,7 +3,7 @@ import numpy as np
 import os
 
 # Configuration
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 INPUT_PATH = os.path.join(PROJECT_DIR, "01_Data_Prep", "01_Data_Combine_Result", "data_combine.csv")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "01_Data_Prep", "02_Sensitivity_Data")
 

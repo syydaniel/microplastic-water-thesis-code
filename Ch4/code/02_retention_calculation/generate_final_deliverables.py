@@ -190,7 +190,7 @@ def generate_unified(base_dir):
     print(f"Generated {out_folder}")
 
 def main():
-    base_dir = r"/Volumes/TU200Pro/Chapter test/Active_V6_Pipeline"
+    base_dir = r"<PROJECT_DIR>/Active_V6_Pipeline"
     generate_unified(base_dir)
 
 if __name__ == "__main__":

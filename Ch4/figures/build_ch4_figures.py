@@ -7,11 +7,14 @@ Figures produced:
 - 4.12 — mean ΔR by sub-basin-size class (SUPERVISOR FIX: x-axis label)
 - 4.13 — ΔR vs MP_inside scatter (SUPERVISOR FIX: x-axis label)
 
-Inputs: Chapter_4_Summary.xlsx (per_basin sheet, 10,226 rows)
+Input: Ch4/data/chapter_4_summary.xlsx (per_basin sheet, 10,226 rows)
+Output: out/ next to this script
 """
 import sys
-sys.path.insert(0, "/tmp")
 from pathlib import Path
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / "figure_builders"))
 
 import numpy as np
 import pandas as pd
@@ -21,11 +24,8 @@ import matplotlib.patches as mpatches
 import thesis_style as ts
 ts.apply_style()
 
-XLSX = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_4/V7_Comparison_Analysis/outputs/Chapter_4_Summary.xlsx")
-OUT_DIRS = [
-    Path("/Users/a1-6/Desktop/MASTER THESIS/Figures/Chapter 4"),
-    Path("/Users/a1-6/Desktop/Thesis_Organized/02_Figures_Final/Chapter_4"),
-]
+XLSX = REPO / "Ch4/data/chapter_4_summary.xlsx"
+OUT_DIRS = [HERE / "out"]
 for d in OUT_DIRS:
     d.mkdir(parents=True, exist_ok=True)
 

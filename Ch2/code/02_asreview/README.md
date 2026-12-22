@@ -7,7 +7,7 @@ The records that pass all five filters in Stage 1 are imported into [ASReview](h
 3. The reviewer labels the top-ranked records first; the classifier retrains after every label and re-ranks the rest.
 4. The procedure stops when a sufficient share of the priority queue has been labelled non-relevant in a row, following the ASReview default heuristic.
 
-The records ranked above the inclusion threshold at the stopping point form the input to Stage 3 (LLM full-text screening, see `../03_llm_full_text_screening/`).
+The records ranked above the inclusion threshold at the stopping point form the input to Stage 3 (LLM full-text screening, see `../03_llm_full_text/`).
 
 ## How to run
 

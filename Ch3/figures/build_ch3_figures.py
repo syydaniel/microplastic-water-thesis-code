@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate Chapter 3 distribution and SHAP figures (3.6, 3.9, 3.10, 3.11, 3.12).
 
-Inputs (already produced by the existing pipeline):
-- data_combine.csv               training data (3,081 records × 38 predictors)
+Inputs, all read from Ch3/data/ except the first; only the first is in the repository:
+- extracted_records_combined.csv training data in Ch2/data/ (3,081 records × 38 predictors)
 - shap_values.csv                SHAP values per record per predictor
 - final_model.pkl                trained LightGBM baseline
 - Global_Stats_Lev6.csv          per-Lev6 prediction (baseline, 14,947 rows)
@@ -11,8 +11,10 @@ Inputs (already produced by the existing pipeline):
 - Model_Comparison_CV.csv        CV-level R² and RMSE per config
 """
 import sys
-sys.path.insert(0, "/tmp")
 from pathlib import Path
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / "figure_builders"))
 
 import numpy as np
 import pandas as pd
@@ -24,17 +26,26 @@ from scipy.signal import savgol_filter
 import thesis_style as ts
 ts.apply_style()
 
-ROOT = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_3")
-DATA = ROOT / "01_Data_Prep/01_Data_Combine_Result/data_combine.csv"
-MODEL = ROOT / "02_Training/02_Model_Results/final_model.pkl"
-SHAP_CSV = ROOT / "02_Training/02_Model_Results/shap_values.csv"
-LEV6_BASE = ROOT / "02_Training/03_Global_Results_Refined/Global_Stats_Lev6.csv"
-AGREE = ROOT / "04_Model_Comparison/Global_Results_Agreement_Levels.csv"
+ROOT = REPO / "Ch3/data"
+DATA = REPO / "Ch2/data/extracted_records_combined.csv"
+MODEL = ROOT / "final_model.pkl"
+SHAP_CSV = ROOT / "shap_values.csv"
+LEV6_BASE = ROOT / "Global_Stats_Lev6.csv"
+AGREE = ROOT / "Global_Results_Agreement_Levels.csv"
 
-OUT_DIRS = [
-    Path("/Users/a1-6/Desktop/MASTER THESIS/Figures/Chapter 3"),
-    Path("/Users/a1-6/Desktop/Thesis_Organized/02_Figures_Final/Chapter_3"),
-]
+NOT_IN_REPO = {
+    MODEL: "written by Ch3/code/02_training/02_train_baseline.py",
+    SHAP_CSV: "written by Ch3/code/02_training/02_train_baseline.py",
+    LEV6_BASE: "written by Ch3/code/02_training/03_apply_global_baseline.py",
+    AGREE: "written by Ch3/code/04_model_comparison/01_global_agreement_analysis.py",
+    **{ROOT / f"Global_Stats_Lev6_{c}.csv": "written by Ch3/code/04_model_comparison/00_comparison_analysis.py"
+       for c in ("Baseline", "Cluster3", "Cluster5", "Cluster7", "Jin5", "SHAP5")},
+}
+missing = [f"  {p.relative_to(REPO)} ({src})" for p, src in NOT_IN_REPO.items() if not p.exists()]
+if missing:
+    sys.exit("These inputs are not in the repository. Generate or download them and put them here:\n" + "\n".join(missing))
+
+OUT_DIRS = [HERE / "out"]
 for d in OUT_DIRS:
     d.mkdir(parents=True, exist_ok=True)
 
@@ -134,7 +145,7 @@ log_abund = np.log10(abund)
 # Actually the chapter reports global mean load 4.6 × 10⁶ items y⁻¹ and median 4.3 × 10⁴
 # To produce a faithful histogram we need real load values — let me check if there's a per-Lev6 load file
 
-LOAD_CSV = ROOT / "02_Training/03_Global_Results_Refined/Global_Results_Lev12_Full.csv"
+LOAD_CSV = ROOT / "Global_Results_Lev12_Full.csv"
 have_load = LOAD_CSV.exists()
 print(f"  Lev12 full results exists: {have_load}")
 
@@ -363,7 +374,7 @@ save(fig, "Figure_3_10.png")
 print("\n=== Figure 3.11 ===")
 configs = ["Baseline", "Cluster3", "Cluster5", "Cluster7", "Jin5", "SHAP5"]
 config_labels = ["Baseline\n(38)", "CT3\n(15)", "CT5\n(8)", "CT7\n(5)", "Jin5\n(5)", "SHAP5\n(5)"]
-stats_dir = ROOT / "04_Model_Comparison/01_Stats_Files"
+stats_dir = ROOT
 
 # Compute per-config stats from per-Lev6 CSVs
 conf_stats = {}

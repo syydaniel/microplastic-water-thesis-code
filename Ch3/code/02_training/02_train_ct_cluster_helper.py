@@ -6,7 +6,7 @@ from scipy.spatial.distance import squareform
 
 # 0. Configuration
 # =============================================================================
-project_dir = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+project_dir = r"<PROJECT_DIR>"
 corr_matrix_path = os.path.join(project_dir, "02_Training", "02_Feature_selecting_result", "correlation_matrix.csv")
 shap_values_path = os.path.join(project_dir, "02_Training", "02_Model_Results", "shap_values.csv")
 output_dir = os.path.join(project_dir, "02_Training", "02_Feature_selecting_result")

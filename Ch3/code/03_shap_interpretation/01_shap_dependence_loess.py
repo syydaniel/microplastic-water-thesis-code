@@ -16,7 +16,7 @@ plt.rcParams['mathtext.bf'] = 'Times New Roman:bold'
 plt.rcParams['font.size'] = 12
 
 # Paths
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 INPUT_CSV = os.path.join(PROJECT_DIR, "01_Data_Prep", "01_Data_Combine_Result", "data_combine.csv")
 SHAP_CSV = os.path.join(PROJECT_DIR, "02_Training", "02_Model_Results", "shap_values.csv")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "04_SHAP_Visual_Analysis")

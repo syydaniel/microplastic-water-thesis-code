@@ -21,8 +21,8 @@ plt.rcParams['font.size'] = 12
 
 # Paths
 # Paths
-INPUT_CSV = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis\01_Data_Prep\01_Data_Combine_Result\data_combine.csv"
-OUTPUT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis\02_Training\02_Model_Cluster5_Results"
+INPUT_CSV = r"<PROJECT_DIR>\01_Data_Prep\01_Data_Combine_Result\data_combine.csv"
+OUTPUT_DIR = r"<PROJECT_DIR>\02_Training\02_Model_Cluster5_Results"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 MODEL_PATH = os.path.join(OUTPUT_DIR, 'final_model_cluster5.pkl')

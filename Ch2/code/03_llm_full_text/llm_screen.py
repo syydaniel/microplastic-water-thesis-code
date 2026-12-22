@@ -11,7 +11,7 @@ Set the GEMINI_API_KEY environment variable before running.
 Example:
     export GEMINI_API_KEY="<your-key>"
     python llm_screen.py \
-        --input ../02_asreview_active_learning/asreview_ranked_records.csv \
+        --input ../02_asreview/asreview_ranked_records.csv \
         --pdf-dir /path/to/full-text-pdfs \
         --workflow primary \
         --output decisions.csv

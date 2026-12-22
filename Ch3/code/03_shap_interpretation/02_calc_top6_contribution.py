@@ -16,7 +16,7 @@ def main():
         print(f"Error: SHAP file not found: {target_csv}")
         # Fallback for manual path if relative fails for some reason
         # Try constructing based on known user path
-        alt_path = r"/Volumes/TU200Pro/Chapter 3 mapping and analysis/02_Training/02_Model_Results/shap_values.csv"
+        alt_path = r"<PROJECT_DIR>/02_Training/02_Model_Results/shap_values.csv"
         if os.path.exists(alt_path):
              print(f"Found at alternate path: {alt_path}")
              target_csv = alt_path

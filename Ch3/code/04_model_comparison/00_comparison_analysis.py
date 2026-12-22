@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # --- 1. Configuration ---
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 TRAIN_DIR = os.path.join(PROJECT_DIR, "02_Training")
 COMP_DIR = os.path.join(PROJECT_DIR, "04_Model_Comparison")
 STATS_DIR = os.path.join(COMP_DIR, "01_Stats_Files")

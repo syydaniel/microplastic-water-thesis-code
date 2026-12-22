@@ -3,11 +3,11 @@ import geopandas as gpd
 import os
 
 def main():
-    base_dir = r"/Volumes/TU200Pro/Chapter test/Re_Analysis_V6_Develop/10_Analysis_Report"
+    base_dir = r"<PROJECT_DIR>/Re_Analysis_V6_Develop/10_Analysis_Report"
     
     print("Loading comprehensive Final Deliverables...")
     csv_path = os.path.join(base_dir, "10_V4_Analysis_Data_with_Discharge.csv")
-    shp_path = os.path.join(r"/Volumes/TU200Pro/Chapter test/Re_Analysis_V6_Develop", "06_Imputed_Retention", "06_V4_Final_Retention_Basins.shp")
+    shp_path = os.path.join(r"<PROJECT_DIR>/Re_Analysis_V6_Develop", "06_Imputed_Retention", "06_V4_Final_Retention_Basins.shp")
     
     df = pd.read_csv(csv_path)
     gdf = gpd.read_file(shp_path)

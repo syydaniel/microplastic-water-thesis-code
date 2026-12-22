@@ -24,7 +24,7 @@ def set_plot_style(ax):
         spine.set_linewidth(1.5)
 
 # Paths
-BASE_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis\02_Training"
+BASE_DIR = r"<PROJECT_DIR>\02_Training"
 DB_PATH = f"sqlite:///{os.path.join(BASE_DIR, 'optuna.db')}"
 OUTPUT_DIR = os.path.join(BASE_DIR, "02_Model_Results")
 os.makedirs(OUTPUT_DIR, exist_ok=True)

@@ -6,7 +6,7 @@ from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.gridspec as gridspec
 
 # --- CONFIGURATION ---
-PROJECT_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+PROJECT_DIR = r"<PROJECT_DIR>"
 INPUT_CSV = os.path.join(PROJECT_DIR, "01_Data_Prep", "01_Data_Combine_Result", "data_combine.csv")
 SHAP_PATH = os.path.join(PROJECT_DIR, "02_Training", "02_Model_Results", "shap_values.csv")
 OUTPUT_DIR = os.path.join(PROJECT_DIR, "04_SHAP_Visual_Analysis")

@@ -14,8 +14,10 @@ Maps produced:
 - Fig 4.14 — 3-panel R_MARINA / R_new / ΔR (SUPERVISOR FIX: panel-b drop "Calculated")
 """
 import sys
-sys.path.insert(0, "/tmp")
 from pathlib import Path
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / "figure_builders"))
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -32,18 +34,24 @@ import thesis_style as ts
 ts.apply_style()
 
 # Inputs
-LEV6_SHP = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_3/3.3.1 reult/data/BasinATLAS_v10_lev06.shp")
-LEV6_STATS = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_3/02_Training/03_Global_Results_Refined/Global_Stats_Lev6.csv")
-LEV6_AGREE = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_3/04_Model_Comparison/Global_Results_Agreement_Levels.csv")
-LEV6_LOAD = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_3/3.3.1 reult/data/Global_Load_Lev6.csv")
-TOP10_ABUND = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_3/05_Top10_Basin_Analysis/Top10_Subbasins_Detailed.csv")
-MARINA_SHP = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_4/Active_V6_Pipeline/04_Final_Outputs/Final_Deliverables/Shapefile_Retention_Clear.shp")
-MARINA_XLSX = Path("/Users/a1-6/Desktop/Thesis_Organized/03_Code_Final/Chapter_4/V7_Comparison_Analysis/outputs/Chapter_4_Summary.xlsx")
+LEV6_SHP = REPO / "Ch3/data/BasinATLAS_v10_lev06.shp"
+LEV6_STATS = REPO / "Ch3/data/Global_Stats_Lev6.csv"
+LEV6_AGREE = REPO / "Ch3/data/Global_Results_Agreement_Levels.csv"
+TOP10_ABUND = REPO / "Ch3/data/top10_abundance_detailed.csv"
+MARINA_SHP = REPO / "Ch4/data/Shapefile_Retention_Clear.shp"
+MARINA_XLSX = REPO / "Ch4/data/chapter_4_summary.xlsx"
 
-CH3_OUT = [Path("/Users/a1-6/Desktop/MASTER THESIS/Figures/Chapter 3"),
-           Path("/Users/a1-6/Desktop/Thesis_Organized/02_Figures_Final/Chapter_3")]
-CH4_OUT = [Path("/Users/a1-6/Desktop/MASTER THESIS/Figures/Chapter 4"),
-           Path("/Users/a1-6/Desktop/Thesis_Organized/02_Figures_Final/Chapter_4")]
+NOT_IN_REPO = {
+    LEV6_SHP: "download HydroATLAS / BasinATLAS v10, level 6",
+    LEV6_STATS: "written by Ch3/code/02_training/03_apply_global_baseline.py",
+    LEV6_AGREE: "written by Ch3/code/04_model_comparison/01_global_agreement_analysis.py",
+    MARINA_SHP: "written by Ch4/code/02_retention_calculation/generate_final_deliverables.py",
+}
+missing = [f"  {p.relative_to(REPO)} ({src})" for p, src in NOT_IN_REPO.items() if not p.exists()]
+if missing:
+    sys.exit("These inputs are not in the repository. Generate or download them and put them here:\n" + "\n".join(missing))
+
+CH3_OUT = CH4_OUT = [HERE / "out"]
 
 def save(fig, fname, dirs):
     for d in dirs:

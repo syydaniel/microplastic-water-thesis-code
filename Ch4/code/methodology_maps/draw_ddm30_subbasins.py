@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import os
 
 def draw_ddm30_subbasins():
-    base_dir = r"/Volumes/TU200Pro/Chapter test"
+    base_dir = r"<PROJECT_DIR>"
     shp_path = os.path.join(base_dir, "Archived_Old_Files", "basins", "basins_joined.shp")
     out_path = os.path.join(base_dir, "Map_DDM30_Subbasins.png")
 

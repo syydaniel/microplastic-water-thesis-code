@@ -8,7 +8,7 @@ from scipy.stats import friedmanchisquare, wilcoxon
 import itertools
 
 # Paths
-BASE_DIR = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+BASE_DIR = r"<PROJECT_DIR>"
 OUTPUT_DIR = os.path.join(BASE_DIR, "04_Model_Comparison")
 DATA_DIR = os.path.join(BASE_DIR, "02_Training")
 

@@ -1,6 +1,6 @@
 # Chapter 3 — LightGBM-with-SHAP machine-learning pipeline
 
-This folder contains the Python scripts that, given the Chapter 2 harmonised observation database (`../data/chapter_3/training_observations.csv`, n = 3,081 records from 251 studies) and 38 candidate predictors from HydroATLAS v10, produce the global continuous map of microplastic abundance and annual load reported in Chapter 3 of the thesis.
+This folder contains the Python scripts that, given the Chapter 2 harmonised observation database (`../data/training_observations.csv`, n = 3,081 records from 251 studies) and 38 candidate predictors from HydroATLAS v10, produce the global continuous map of microplastic abundance and annual load reported in Chapter 3 of the thesis.
 
 The folder is organised by the five methodology phases defined in Section 3.2 of the thesis (Figure 3.1):
 
@@ -13,14 +13,16 @@ The folder is organised by the five methodology phases defined in Section 3.2 of
 
 ## Inputs and outputs
 
-- **Training data (`../data/chapter_3/training_observations.csv`)** — 3,081 records, columns: `Unique_ID`, `Study_ID`, `Title`, `Year`, `First_Author`, `Latitude`, `Longitude`, `Season_Calculated`, `Gear_Category`, `Std_Value_m3`, `Separation_Category`, shape and polymer composition fields, `Mesh_Size_um`, plus the 38 HydroATLAS-v10 predictor columns at HydroBASINS Level 12, plus `HYBAS_ID`.
-- **Global predictor table** — the 38 HydroATLAS-v10 predictor columns for every HydroBASINS Level 12 sub-basin (n = 1,034,083). The full per-sub-basin table is too large for this repository (~290 MB compressed); a simplified version showing the predicted abundance and annual load is provided at `../data/chapter_3/global_predictions_lev12.csv` and is sufficient to reproduce the global maps.
+- **Training data (`../data/training_observations.csv`)** — 3,081 records, columns: `Unique_ID`, `Study_ID`, `Title`, `Year`, `First_Author`, `Latitude`, `Longitude`, `Season_Calculated`, `Gear_Category`, `Std_Value_m3`, `Separation_Category`, shape and polymer composition fields, `Mesh_Size_um`, plus the 38 HydroATLAS-v10 predictor columns at HydroBASINS Level 12, plus `HYBAS_ID`.
+- **Global predictor table** — the 38 HydroATLAS-v10 predictor columns for every HydroBASINS Level 12 sub-basin (n = 1,034,083). The full per-sub-basin table is too large for this repository (~290 MB compressed); a simplified version with the predicted abundance only is provided at `../data/global_predictions_lev12.csv`.
 - **Outputs** — predicted microplastic abundance (items m⁻³) and annual load (items y⁻¹) per HydroBASINS Level 12 sub-basin (and aggregated to Level 6 for visualisation), six-configuration uncertainty maps, SHAP-based feature importance, and structural knee points for the four highest-ranking predictors.
 
 ## Run
 
+Change the paths first: most scripts have `<PROJECT_DIR>` in a constant near the top. Replace it with your own working folder.
+
 ```bash
-pip install -r ../requirements.txt
+pip install -r ../../requirements.txt
 # Phase 2
 python 01_data_prep/01_dataset_combine.py
 # Phase 3 — train the baseline + apply to the global sub-basins
@@ -36,4 +38,4 @@ python 04_model_comparison/00_comparison_analysis.py
 python 04_model_comparison/07_cov_statistics.py
 ```
 
-Most scripts read paths from constants near the top of each file. Adjust those constants to point to the local input data directory before running. All scripts print a one-line summary on success and write outputs to a per-script subfolder (typically named after the script).
+All scripts print a one-line summary on success and write outputs to a per-script subfolder (typically named after the script).

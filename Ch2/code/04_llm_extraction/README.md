@@ -1,6 +1,6 @@
 # Chapter 2 Step 2 — LLM data extraction
 
-The 329 papers retained after the three-stage screening (`ch2_01_*`, `ch2_02_*`, `ch2_03_*`) are mined with the Gemini-3-pro-preview LLM under a single Central Prompt that turns the unstructured text and supplementary tables of each paper into a structured per-site dataset of microplastic abundance (items m⁻³) together with study metadata, sampling methodology, and compositional information.
+The 329 papers retained after the three-stage screening (`01_rule_based/`, `02_asreview/`, `03_llm_full_text/`) are mined with the Gemini-3-pro-preview LLM under a single Central Prompt that turns the unstructured text and supplementary tables of each paper into a structured per-site dataset of microplastic abundance (items m⁻³) together with study metadata, sampling methodology, and compositional information.
 
 The Central Prompt is reproduced verbatim in `prompts/central_extraction_prompt.txt` and in Box A.1.3 of the thesis appendix. It instructs the LLM to:
 
@@ -14,7 +14,7 @@ The wrapper script `llm_extract.py` walks a directory tree (one sub-directory pe
 ## Run
 
 ```bash
-pip install -r ../requirements.txt
+pip install -r ../../../requirements.txt
 export GEMINI_API_KEY="<your-key>"
 python llm_extract.py --paper-dir /path/to/329_retained_papers/ --output records.csv
 ```
@@ -32,4 +32,4 @@ The output CSV has one row per extracted site with the following columns:
 | `value_items_m3`, `raw_unit_in_paper` | Microplastic abundance (after unit conversion to items m⁻³) plus the verbatim original unit. |
 | `shape_composition_pct`, `polymer_composition_pct` | JSON dictionaries of percentage shares per shape / polymer. |
 
-The unified output of this stage feeds Chapter 2 Step 3 (record-level QC + study-level manual validation, Section 2.2.3 of the thesis), and the QC-passed subset (3,148 records from 251 studies) is the training input to Chapter 3 (`ch3_machine_learning/`).
+The unified output of this stage feeds Chapter 2 Step 3 (record-level QC + study-level manual validation, Section 2.2.3 of the thesis), and the QC-passed subset (3,148 records from 251 studies) is the training input to Chapter 3 (`Ch3/`).

@@ -14,20 +14,22 @@ The folder is organised by the three methodology steps defined in Section 4.2 of
 
 - **Inputs**
   - The 10,226 MARINA sub-basin shapefile (from MARINA-Multi; not redistributed here — see Micella et al., 2024).
-  - The Chapter 3 HydroBASINS Level 12 predicted annual loads (`../data/chapter_3/global_predictions_lev12.csv`).
+  - The Chapter 3 HydroBASINS Level 12 predicted annual loads (not in this repository; `../../Ch3/data/global_predictions_lev12.csv` has the predicted abundance only).
   - The MARINA-Multi 2010 SSP1-RCP2.6 baseline columns `Lmip_dst_10_s1` (the binary in-river microplastic retention factor L_MIP) and `FQrem_10_s1` (the in-river water-removal fraction at the outlet FQrem).
 
-- **Outputs (in `../data/chapter_4/`)**
-  - `per_subbasin_master.csv` — the master per-MARINA-sub-basin table with all variables (MP_inside, MP_out, R_new, R_MARINA, ΔR, sub-basin size class, generation-load decile).
+- **Outputs (in `../data/`)**
+  - `per_subbasin_master.csv` — the master per-MARINA-sub-basin table of the retention step (MP_inside, MP_out, masks, R_new).
   - `R_new_per_subbasin.csv` — per-sub-basin R_new values (the headline output of this chapter).
-  - `deltaR_per_subbasin.csv` — per-sub-basin ΔR = R_new − R_MARINA.
-  - `analysis_size_class.csv` / `analysis_discharge_class.csv` / `analysis_latitudinal.csv` — per-class summary statistics used in Figures 4.12 and 4.13.
-  - `chapter_4_summary.xlsx` — multi-sheet workbook with the figure-level data behind every figure in Chapter 4.
+  - `deltaR_per_subbasin.csv` — despite its name, per-sub-basin 1 − R_new. ΔR = R_new − R_MARINA is the column `delta_R` in the sheet `per_basin` of `chapter_4_summary.xlsx`.
+  - `analysis_size_class.csv` / `analysis_discharge_class.csv` / `analysis_latitudinal.csv` — summary statistics of R_new per class.
+  - `chapter_4_summary.xlsx` — the comparison with MARINA-Multi (R_MARINA, ΔR), per sub-basin and summarised.
 
 ## Run
 
+Change the paths first: most scripts have `<PROJECT_DIR>` in a constant near the top. Replace it with your own working folder.
+
 ```bash
-pip install -r ../requirements.txt
+pip install -r ../../requirements.txt
 # Step 1
 python 01_spatial_harmonization/01_create_base_grid.py
 python 01_spatial_harmonization/02_validate_data_coverage.py
@@ -42,7 +44,7 @@ python 03_comparison/01_run_comparison_analysis.py
 python 03_comparison/02_build_figures.py
 ```
 
-Most scripts read input/output paths from constants near the top. Set those constants to point to the local MARINA-Multi shapefile and the local Chapter 3 predictions directory before running.
+`<PROJECT_DIR>` needs to hold the MARINA-Multi shapefile and the Chapter 3 predictions.
 
 ## Variable naming convention
 

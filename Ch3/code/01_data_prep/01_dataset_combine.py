@@ -5,7 +5,7 @@ import numpy as np
 import os
 
 # Set file paths
-project_dir = r"C:\Users\syyda\Desktop\Chapter 3 mapping and analysis"
+project_dir = r"<PROJECT_DIR>"
 result_dir = os.path.join(project_dir, "01_Data_Prep", "01_Data_Combine_Result")
 os.makedirs(result_dir, exist_ok=True)
 
