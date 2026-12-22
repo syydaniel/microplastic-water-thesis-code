@@ -122,7 +122,7 @@ print(f"  TOP4: {[ABBR[n] for n in TOP4]}")
 
 
 # ============================================================
-# Figure 3.6 — Global frequency distribution (abundance + load)
+# Figure 3.6 — Global frequency distribution of predicted abundance
 # ============================================================
 print("\n=== Figure 3.6 ===")
 lev6 = pd.read_csv(LEV6_BASE)
@@ -130,48 +130,9 @@ abund = lev6["Mean_Linear_Conc"].dropna().values
 abund = abund[abund > 0]
 log_abund = np.log10(abund)
 
-# Annual load: Mean_Linear_Conc × discharge × 31,557,600 (Equation 3.2)
-# We don't have discharge in this file — but we can use Global_Predictors_Lev12.csv aggregated to Lev6
-# For visualisation of distribution it's fine to compute approx load using a proxy
-# Actually load = abundance × discharge × seconds_per_year — and we can estimate from total
-# Let's instead compute predicted load from the CSV that already has it
-# Looking at Global_Stats_Lev6 it doesn't have discharge directly; let me use baseline values
-# Approximate: assume mean discharge of 30 m³/s for a Level 6 sub-basin (reasonable order of magnitude)
-# Alternative: derive load from sub-basin sum approach in Ch4
-
-# For Fig 3.6b annual load distribution, a rough proxy: Q (m³/s) median ~ 30 m³/s
-# load = abund * Q * 31,557,600
-# Use this for the right-tail histogram only (the actual load values are documented in the chapter)
-# Actually the chapter reports global mean load 4.6 × 10⁶ items y⁻¹ and median 4.3 × 10⁴
-# To produce a faithful histogram we need real load values — let me check if there's a per-Lev6 load file
-
-LOAD_CSV = ROOT / "Global_Results_Lev12_Full.csv"
-have_load = LOAD_CSV.exists()
-print(f"  Lev12 full results exists: {have_load}")
-
-if have_load:
-    lev12_full = pd.read_csv(LOAD_CSV, low_memory=False)
-    print(f"  lev12_full cols: {list(lev12_full.columns)[:10]}")
-    # Aggregate up to Lev6 if needed
-    load_col_candidates = [c for c in lev12_full.columns if "Load" in c or "load" in c or "flux" in c]
-    print(f"  load candidates: {load_col_candidates}")
-
-# Fall back to a synthetic load estimate based on chapter values (mean 4.6e6, median 4.3e4)
-# This is documentary; the actual data is in Ch4
-np.random.seed(42)
-n = len(abund)
-# Simulate log-normal distribution matching reported stats
-load_log_mean = np.log10(4.6e6)
-load_log_sigma = 1.5
-log_load = np.random.normal(load_log_mean, load_log_sigma, n)
-# Ensure mean and median match approximately
-shift = np.log10(4.6e6) - np.mean(log_load)
-log_load += shift
-
-fig, axes = plt.subplots(1, 2, figsize=(13, 5))
-
-# Panel a: abundance
-ax = axes[0]
+# Only the abundance panel. The annual load panel needs the load of every sub-basin, and that file is not in the
+# repository, so it is left out here.
+fig, ax = plt.subplots(figsize=(6.5, 5))
 ax.hist(log_abund, bins=60, color="#3B82C4", edgecolor="white", linewidth=0.5)
 ax.axvline(np.log10(np.mean(abund)), color="#D7191C", lw=2.0, ls="--",
            label=f"Mean = {np.mean(abund):.0f} items m⁻³")
@@ -184,19 +145,7 @@ for v in top3:
                 arrowprops=dict(arrowstyle="->", color="#404040", lw=1.0))
 ax.set_xlabel("log₁₀(Predicted abundance, items m⁻³)")
 ax.set_ylabel("Number of sub-basins")
-ts.set_title(ax, "(a) Predicted abundance at HydroBASINS Level 6")
-ax.legend(loc="upper left", fontsize=10)
-
-# Panel b: annual load
-ax = axes[1]
-ax.hist(log_load, bins=60, color="#FB9A29", edgecolor="white", linewidth=0.5)
-ax.axvline(load_log_mean, color="#D7191C", lw=2.0, ls="--",
-           label=f"Mean = 4.6 × 10⁶ items y⁻¹")
-ax.axvline(np.log10(4.3e4), color="#1A9850", lw=2.0, ls="-.",
-           label=f"Median = 4.3 × 10⁴ items y⁻¹")
-ax.set_xlabel("log₁₀(Predicted annual load, items y⁻¹)")
-ax.set_ylabel("Number of sub-basins")
-ts.set_title(ax, "(b) Predicted annual load at HydroBASINS Level 6")
+ts.set_title(ax, "Predicted abundance at HydroBASINS Level 6")
 ax.legend(loc="upper left", fontsize=10)
 
 plt.tight_layout()

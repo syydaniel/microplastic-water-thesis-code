@@ -52,7 +52,8 @@ fig, ax = plt.subplots(figsize=(11, 5.5))
 
 valid = df[df["R_new"].notna()].copy()
 calc = valid[valid["method"] == "Calculated"]["R_new"].values
-imp = valid[valid["method"] == "Imputed"]["R_new"].values
+# Everything with a value that was not calculated came from the backup rule: "Fixed (...)" or "Size Mean (...)"
+imp = valid[valid["method"] != "Calculated"]["R_new"].values
 all_v = valid["R_new"].values
 
 bins = np.linspace(0, 1, 51)
@@ -174,10 +175,10 @@ ax.errorbar(dec_stats["log_gen_mid"], dec_stats["dr_mean"], yerr=dec_stats["dr_s
             zorder=4, label="Decile mean ± 1 SD")
 
 # Top-10 highest-load points (red rings)
-for i, row in top10.iterrows():
-    rank = i + 1
-    log_gen = np.log10(row.get("gen_flux", row.get("MP_inside", np.nan)))
-    dr = row.get("delta_R", np.nan)
+for _, row in top10.iterrows():
+    rank = int(row["rank"])
+    log_gen = np.log10(row["gen_flux_items_yr"])
+    dr = row["retention_difference"]
     if np.isfinite(log_gen) and np.isfinite(dr):
         ax.scatter([log_gen], [dr], facecolor="none", edgecolor="#D7191C", s=180, lw=1.6, zorder=5)
         ax.text(log_gen, dr + 0.02, str(rank), color="#D7191C", ha="center", va="bottom",
